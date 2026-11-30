@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide | Sandbox Trail</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="guide-page">
+
+      <h1>Style guide</h1>
+      <p class="muted">A page that shows every building block, so we can test the CSS before building real pages.</p>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>A white card</h2>
+          <p>Cards hold almost everything on the site</p>
+        </div>
+        <p>Body text uses the Manrope font at 1rem. Titles use weight 800.</p>
+        <p>
+          <a class="btn" href="#">Primary button</a>
+          <a class="btn btn-outline" href="#">Outline button</a>
+          <a class="btn btn-peach" href="#">Peach button</a>
+          <a class="btn btn-small" href="#">Small</a>
+        </p>
+        <p>
+          <span class="chip">Plain chip</span>
+          <span class="chip chip-done">Done</span>
+          <span class="chip chip-next">To do</span>
+          <span class="chip chip-xp">+15 XP</span>
+          <span class="chip chip-lock">Locked</span>
+        </p>
+        <div class="bar"><div class="bar-fill" style="width: 60%"></div></div>
+      </section>
+
+      <section class="card card-dark">
+        <h2>A dark card</h2>
+        <p class="muted">Quiet text on a dark card uses the soft color.</p>
+        <div class="bar"><div class="bar-fill teal" style="width: 35%"></div></div>
+      </section>
+
+      <div class="row">
+        <section class="card col-wide"><h2>Wide column</h2><p>Takes twice the space.</p></section>
+        <section class="card col-narrow"><h2>Narrow column</h2><p>Stacks under the wide one on small screens.</p></section>
+      </div>
+
+      <nav class="tabs" aria-label="Example tabs">
+        <a href="#" aria-current="true">Overview</a>
+        <a href="#">Learning path</a>
+        <a href="#">Badges</a>
+      </nav>
+
+      <p><span class="up">▲ +12 vs last week</span> · <span class="down">▼ -5 vs last week</span></p>
+
+  </main>
+</body>
+</html>

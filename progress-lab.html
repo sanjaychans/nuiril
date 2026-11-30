@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress lab | Sandbox Trail</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="guide-page">
+ 
+      <h1>Progress lab</h1>
+      <p class="muted">A test bench for progress.js. Press a button, then read the numbers below. This page is for you, not for visitors.</p>
+ 
+      <section class="card">
+        <h2>Try the engine</h2>
+        <p>
+          <button class="btn btn-small" type="button" data-do="complete:lesson-1">Complete lesson-1</button>
+          <button class="btn btn-small" type="button" data-do="complete:activity-1">Complete activity-1</button>
+          <button class="btn btn-small" type="button" data-do="complete:lesson-2">Complete lesson-2</button>
+          <button class="btn btn-small" type="button" data-do="quiz:60">Quiz 60%</button>
+          <button class="btn btn-small" type="button" data-do="quiz:100">Quiz 100%</button>
+          <button class="btn btn-small" type="button" data-do="name:Sid">Set name "Sid"</button>
+          <button class="btn btn-outline btn-small" type="button" data-do="reset">Reset</button>
+        </p>
+        <h3>What the last button returned</h3>
+        <pre class="code-sample" id="result">(nothing yet)</pre>
+        <h3>Progress.stats()</h3>
+        <pre class="code-sample" id="stats"></pre>
+      </section>
+ 
+  </main>
+ 
+  <script src="js/progress.js"></script>
+  <script>
+    // Tiny test bench: every button runs one Progress function.
+    var resultBox = document.getElementById("result");
+    var statsBox = document.getElementById("stats");
+ 
+    function showStats() {
+      statsBox.textContent = JSON.stringify(Progress.stats(), null, 2);
+    }
+ 
+    var buttons = document.querySelectorAll("[data-do]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function (event) {
+        var parts = event.currentTarget.dataset.do.split(":");
+        var result = "";
+        if (parts[0] === "complete") {
+          result = Progress.complete(parts[1]);
+        } else if (parts[0] === "quiz") {
+          result = Progress.recordQuiz(Number(parts[1]));
+        } else if (parts[0] === "name") {
+          Progress.setName(parts[1]);
+          result = "name saved";
+        } else if (parts[0] === "reset") {
+          Progress.reset();
+          result = "progress reset";
+        }
+        resultBox.textContent = JSON.stringify(result, null, 2);
+        showStats();
+      });
+    }
+    showStats();
+  </script>
+
+</body>
+</html>

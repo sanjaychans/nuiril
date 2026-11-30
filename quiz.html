@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Sandbox Trail</title>
+  <meta name="description" content="Your AI learning dashboard.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+    
+    <nav class="sidebar" id="sidebar" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand-mark"><span></span></span><span class="brand-name">Sandbox
+          Trail</span></a>
+      <ul class="nav-list">
+        <li><a href="index.html" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg><span class="label">Home</span></a></li>
+      </ul>
+      <p class="nav-label">Learn</p>
+      <ul class="nav-list">
+        <li><a href="path.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="18" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <path d="M8 17c6-1 2-9 8-10" />
+            </svg><span class="label">Learning path</span></a></li>
+        <li><a href="lesson-1.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" />
+            </svg><span class="label">Lesson 1: What is AI?</span></a></li>
+        <li><a href="lesson-2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" />
+            </svg><span class="label">Lesson 2: How machines learn</span></a></li>
+        <li><a href="lesson-3.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" />
+            </svg><span class="label">Lesson 3: How chatbots write</span></a></li>
+      </ul>
+      <p class="nav-label">Practice</p>
+      <ul class="nav-list">
+        <li><a href="quiz.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M8 12l3 3 5-6" />
+            </svg><span class="label">Track quiz</span></a></li>
+        <li><a href="videos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M10 9l5 3-5 3z" />
+            </svg><span class="label">Videos</span></a></li>
+      </ul>
+      <p class="nav-label">My progress</p>
+      <ul class="nav-list">
+        <li><a href="badges.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="9" r="6" />
+              <path d="M8 14l-2 7 6-3 6 3-2-7" />
+            </svg><span class="label">Badges and progress</span></a></li>
+      </ul>
+      <p class="nav-label">About</p>
+      <ul class="nav-list">
+        <li><a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 7.5v.5" />
+            </svg><span class="label">Sources and credits</span></a></li>
+      </ul>
+    </nav>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main" id="main">
+      <div class="content">
+        <div class="topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg><span class="sr-only">Open menu</span></button>
+          <div class="topbar-title">
+            <h1 style="margin:0">Track quiz</h1>
+            <p class="subtitle">Foundations of AI · six questions</p>
+          </div>
+          <span class="xp-chip" id="xp-chip">⭐ 0 XP</span>
+        </div>
+        <div class="row">
+          <section class="card col-wide" aria-label="Quiz questions">
+            <form id="quiz-form" novalidate>
+              <div id="quiz-actions"><button class="btn" type="submit">Check my answers</button></div>
+            </form>
+            <div class="feedback" id="quiz-result" tabindex="-1" aria-live="polite"></div>
+          </section>
+
+          
+          <div class="col-narrow">
+            <section class="card" style="padding:0;overflow:hidden">
+              <img class="page-photo" src="images/quiz-student-writing.jpg"
+                alt="A student writing at a desk in a classroom" loading="lazy">
+              <div style="padding:1rem 1.2rem">
+                <h2>How it works</h2>
+                <p class="muted" style="margin:0">Six questions. Pass with 70% (5 of 6) to earn <strong>+25 XP</strong>.
+                  Retake as often as you like; your best score is kept.</p>
+                <p class="photo-credit">Photo: <a
+                    href="https://unsplash.com/photos/student-writing-at-classroom-desk--hgJu2ykh4E">Jeswin Thomas</a>
+                  on Unsplash</p>
+              </div>
+            </section>
+            <a class="next-card" href="badges.html"><span>AFTER THE QUIZ</span><strong>See your badges →</strong></a>
+          </div>
+
+        </div>
+
+        <div id="home" class="content">
+
+          <nav class="tabs" aria-label="Sections">
+            <a href="index.html" aria-current="true">Overview</a>
+            <a href="path.html">Learning path</a>
+            <a href="videos.html">Videos</a>
+            <a href="badges.html">Badges</a>
+          </nav>
+
+          <section class="kpis" aria-label="Your numbers">
+            <div class="kpi">
+              <p class="kpi-label">Total XP</p>
+              <p class="kpi-value" id="kpi-xp">0</p>
+              <p class="kpi-note" id="kpi-xp-note"></p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Level</p>
+              <p class="kpi-value" id="kpi-level">Rookie</p>
+              <p class="kpi-note" id="kpi-level-note"></p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Steps done</p>
+              <p class="kpi-value" id="kpi-steps">0 / 7</p>
+              <p class="kpi-note" id="kpi-steps-note">lessons, activities, quiz</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Best quiz</p>
+              <p class="kpi-value" id="kpi-quiz">–</p>
+              <p class="kpi-note" id="kpi-quiz-note">pass at 70%</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Badges</p>
+              <p class="kpi-value" id="kpi-badges">0 / 5</p>
+              <p class="kpi-note" id="kpi-badges-note">earned so far</p>
+            </div>
+            <div class="kpi">
+              <p class="kpi-label">Day streak</p>
+              <p class="kpi-value" id="kpi-streak">0</p>
+              <p class="kpi-note" id="kpi-streak-note">days in a row</p>
+            </div>
+          </section>
+
+          
+          <div class="row">
+            <section class="card col-wide chart reveal" aria-labelledby="chart-title">
+              <div class="card-head">
+                <div>
+                  <h2 id="chart-title">XP earned this week</h2>
+                  <p>One point per day, today on the right</p>
+                </div>
+                <p class="legend"><span class="this">This week</span><span>Last week</span></p>
+              </div>
+              <svg id="week-chart" viewBox="0 0 600 200" role="img" aria-label="Line chart of XP earned per day">
+                <line x1="20" y1="190" x2="578" y2="190" stroke="#E3E5EA" stroke-width="2" />
+                <path id="chart-area" d="" fill="#FDEEE3" />
+                <path id="chart-last" d="" fill="none" stroke="#1E1F2B" stroke-width="2.5" />
+                <path id="chart-this" d="" fill="none" stroke="#F4A26B" stroke-width="3.5" />
+              </svg>
+              <div class="chart-days" id="chart-days" aria-hidden="true"></div>
+            </section>
+
+            
+            <div class="col-narrow">
+              <section class="card card-dark reveal" aria-labelledby="level-title">
+                <h2 id="level-title">Current level</h2>
+                <div class="level-row">
+                  <div>
+                    <p class="muted" style="margin:0" id="level-name">Rookie</p>
+                    <p class="level-xp" id="level-xp">0 XP</p>
+                  </div>
+                  <svg class="sparkline" viewBox="0 0 140 60" aria-hidden="true">
+                    <path d="M2 50 C30 50 40 22 70 30 S110 55 138 8" fill="none" stroke="#24C6A5" stroke-width="2.5" />
+                  </svg>
+                </div>
+              </section>
+              <section class="card rings reveal" aria-label="Progress rings">
+                <div class="ring">
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E3E5EA" stroke-width="5" />
+                    <circle id="ring-path" cx="18" cy="18" r="14" fill="none" stroke="#1E1F2B" stroke-width="5"
+                      stroke-dasharray="0 88" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                  </svg>
+                  <div>
+                    <p class="ring-label">Track complete</p>
+                    <p class="ring-value" id="ring-path-value">0%</p>
+                  </div>
+                </div>
+                <div class="ring">
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E3E5EA" stroke-width="5" />
+                    <circle id="ring-quiz" cx="18" cy="18" r="14" fill="none" stroke="#24C6A5" stroke-width="5"
+                      stroke-dasharray="0 88" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                  </svg>
+                  <div>
+                    <p class="ring-label">Best quiz</p>
+                    <p class="ring-value" id="ring-quiz-value">–</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+          </div>
+          <div class="row">
+            <section class="card col-wide reveal" aria-labelledby="continue-title">
+              <div class="card-head">
+                <h2 id="continue-title">Continue learning</h2><a href="path.html">See the whole path</a>
+              </div>
+              <div class="media-grid">
+                <a class="media-card" href="lesson-1.html" data-lesson="1">
+                  <img src="images/lesson-1-girl-and-robot.jpg" alt="A young girl touching the hand of a white robot"
+                    loading="lazy">
+                  <h3>Lesson 1: What is AI?</h3>
+                  <div class="bar">
+                    <div class="bar-fill"></div>
+                  </div>
+                </a>
+                <a class="media-card" href="lesson-2.html" data-lesson="2">
+                  <img src="images/lesson-2-dog-and-cat.jpg"
+                    alt="A white dog and a gray tabby cat cuddling on the grass" loading="lazy">
+                  <h3>Lesson 2: How machines learn</h3>
+                  <div class="bar">
+                    <div class="bar-fill"></div>
+                  </div>
+                </a>
+                <a class="media-card" href="lesson-3.html" data-lesson="3">
+                  <img src="images/lesson-3-phone-chat.jpg" alt="Hands typing a message on a smartphone" loading="lazy">
+                  <h3>Lesson 3: How chatbots write</h3>
+                  <div class="bar">
+                    <div class="bar-fill"></div>
+                  </div>
+                </a>
+              </div>
+            </section>
+            <section class="card col-narrow reveal" aria-labelledby="next-title">
+              <div class="card-head">
+                <h2 id="next-title">Next steps</h2>
+              </div>
+              <ul class="steps-list" id="next-steps"></ul>
+            </section>
+          </div>
+
+
+        </div>
+
+
+        <footer class="footer">
+          <span><a href="about.html">Sources and credits</a></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  
+  <nav class="bottom-nav" aria-label="Quick links">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>Home</a>
+    <a href="path.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="6" cy="18" r="2.5" />
+        <circle cx="18" cy="6" r="2.5" />
+        <path d="M8 17c6-1 2-9 8-10" />
+      </svg>Path</a>
+    <a href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="M8 12l3 3 5-6" />
+      </svg>Quiz</a>
+    <a href="videos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="M10 9l5 3-5 3z" />
+      </svg>Videos</a>
+    <a href="badges.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="9" r="6" />
+        <path d="M8 14l-2 7 6-3 6 3-2-7" />
+      </svg>Badges</a>
+  </nav>
+
+
+  <div class="toast-area" id="toast-area" aria-live="polite" role="status"></div>
+
+  <script src="js/ui.js"></script>
+</body>
+
+</html>
+
+<script src="js/progress.js"></script>
+<script src="js/main.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/quiz.js"></script>

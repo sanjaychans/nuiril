@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 3: How chatbots write | Sandbox Trail</title>
+  <meta name="description"
+    content="Language models predict likely next words: why that makes them fluent, and sometimes wrong.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body class="compact">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <div class="app">
+    <nav class="sidebar" id="sidebar" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand-mark"><span></span></span><span class="brand-name">Sandbox
+          Trail</span></a>
+      <ul class="nav-list">
+        <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg><span class="label">Home</span></a></li>
+      </ul>
+      <p class="nav-label">Learn</p>
+      <ul class="nav-list">
+        <li><a href="path.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="18" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <path d="M8 17c6-1 2-9 8-10" />
+            </svg><span class="label">Learning path</span></a></li>
+        <li><a href="lesson-1.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" />
+            </svg><span class="label">Lesson 1: What is AI?</span></a></li>
+        <li><a href="lesson-2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" />
+            </svg><span class="label">Lesson 2: How machines learn</span></a></li>
+        <li><a href="lesson-3.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v14c3-1.5 6-1.5 9 0z" />
+            </svg><span class="label">Lesson 3: How chatbots write</span></a></li>
+      </ul>
+      <p class="nav-label">Practice</p>
+      <ul class="nav-list">
+        <li><a href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M8 12l3 3 5-6" />
+            </svg><span class="label">Track quiz</span></a></li>
+        <li><a href="videos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <path d="M10 9l5 3-5 3z" />
+            </svg><span class="label">Videos</span></a></li>
+      </ul>
+      <p class="nav-label">My progress</p>
+      <ul class="nav-list">
+        <li><a href="badges.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="9" r="6" />
+              <path d="M8 14l-2 7 6-3 6 3-2-7" />
+            </svg><span class="label">Badges and progress</span></a></li>
+      </ul>
+      <p class="nav-label">About</p>
+      <ul class="nav-list">
+        <li><a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 7.5v.5" />
+            </svg><span class="label">Sources and credits</span></a></li>
+      </ul>
+    </nav>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main" id="main">
+      <div class="content">
+        <div class="topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg><span class="sr-only">Open menu</span></button>
+          <div class="topbar-title">
+            <p class="breadcrumb"><a href="path.html">Learning path</a> › Track 1 › Lesson 3 of 3</p>
+          </div>
+          <span class="xp-chip" id="xp-chip">⭐ 0 XP</span>
+        </div>
+
+        <div class="lesson-layout">
+          <div class="lesson-main">
+            <section class="banner-card">
+              <img src="images/lesson-3-phone-chat.jpg" alt="Hands typing a message on a smartphone">
+              <div class="banner-body">
+                <div class="chips"><span class="chip">Lesson 3 of 3</span><span class="chip">About 5 min
+                    read</span><span class="chip">Video</span><span class="chip chip-xp">+10 XP, activity +15 XP</span>
+                </div>
+                <h1>How chatbots write</h1>
+                <p>Language models predict likely next words: why that makes them fluent, and sometimes wrong.</p>
+                <p class="photo-credit">Photo: <a
+                    href="https://unsplash.com/photos/hands-typing-on-a-smartphone-with-a-message-on-screen-SrgMu4Fvk7E">Chidera
+                    Faustina Okeke</a> on Unsplash</p>
+              </div>
+            </section>
+
+            <nav class="tabs lesson-tabs" aria-label="Parts of this lesson">
+              <a href="#read" aria-current="true">Read</a>
+              <a href="#watch">Watch</a>
+              <a href="#activity">Try it</a>
+              <a href="#check">Check yourself</a>
+              <a href="#sources">Sources</a>
+            </nav>
+
+            <section class="section-card" id="read" aria-labelledby="read-title">
+              <h2 id="read-title">Read</h2>
+              <p>Chatbots can write essays, explain ideas and answer questions. How? The core trick is simpler than it
+                looks.</p>
+
+              <h3>Predicting the next piece of text</h3>
+              <p>A chatbot is built on a <strong>large language model (LLM)</strong>. It is trained on an enormous
+                amount of text to do one job:
+                given the text so far, predict what text is likely to come next. The "pieces" are called
+                <em>tokens</em>, and a token can be a whole word or part of one.
+                Do that over and over, one token at a time, and you get sentences and paragraphs.</p>
+
+              <div class="key-idea">
+                <p><strong>Key idea: a language model generates likely text. It is not looking facts up in a
+                    database.</strong></p>
+              </div>
+
+              <figure class="diagram">
+                <svg viewBox="0 0 340 280" role="img" aria-labelledby="fig3-title">
+                  <title id="fig3-title">Bar chart from this page's toy model. After the word students, the next word
+                    was should 43 percent of the time, can 29 percent, study 14 percent and learn 14 percent.</title>
+                  <g font-family="system-ui, sans-serif" font-size="15" fill="#1E1F2B">
+                    <text x="170" y="26" text-anchor="middle" font-weight="700">"Students ___"</text>
+                    <text x="170" y="48" text-anchor="middle" font-size="13" fill="#6B7080">What usually comes next?
+                      (toy model below)</text>
+                    <text x="80" y="90" text-anchor="end">should</text>
+                    <rect x="90" y="70" width="172" height="30" rx="6" fill="#1E1F2B" stroke="#1E1F2B"
+                      stroke-width="2" />
+                    <text x="270" y="90">43%</text>
+                    <text x="80" y="140" text-anchor="end">can</text>
+                    <rect x="90" y="120" width="116" height="30" rx="6" fill="#FFFFFF" stroke="#1E1F2B"
+                      stroke-width="2" />
+                    <text x="214" y="140">29%</text>
+                    <text x="80" y="190" text-anchor="end">study</text>
+                    <rect x="90" y="170" width="56" height="30" rx="6" fill="#FFFFFF" stroke="#1E1F2B"
+                      stroke-width="2" />
+                    <text x="154" y="190">14%</text>
+                    <text x="80" y="240" text-anchor="end">learn</text>
+                    <rect x="90" y="220" width="56" height="30" rx="6" fill="#FFFFFF" stroke="#1E1F2B"
+                      stroke-width="2" />
+                    <text x="154" y="240">14%</text>
+                  </g>
+                </svg>
+                <figcaption>A language model picks from likely next words. This chart comes from the tiny model in the
+                  activity below.</figcaption>
+              </figure>
+
+              <h3>Why chatbots make things up</h3>
+              <p>Because the model is built to produce <em>plausible</em> text, it can write a smooth, confident
+                sentence that is simply wrong. People call this
+                <strong>hallucination</strong>. It might invent a quote, a statistic or a source that does not exist.
+                The model's training rewards text that looks right, so it can sound sure and still be mistaken.
+              </p>
+
+              <h3>Our toy versus the real thing</h3>
+              <p>The activity below is a toy. It only looks at the single previous word and learned from twelve short
+                sentences. Real language models look at a long stretch of earlier text and
+                learned from a vast collection of writing, using a kind of model called a neural network with billions
+                of adjustable settings. The core job, predicting what comes next, is the same.</p>
+
+              <h3>Using chatbots wisely</h3>
+              <ul>
+                <li>Treat answers as a first draft, not a final fact.</li>
+                <li>Check important facts in a reliable source.</li>
+                <li>Never paste private information into a chatbot.</li>
+                <li>Follow your school's rules about when AI help is allowed, and say when you used it.</li>
+              </ul>
+            </section>
+
+            <section class="section-card" id="watch" aria-labelledby="watch-title">
+              <h2 id="watch-title">Watch</h2>
+              <div class="video-frame">
+                <button class="video-play" type="button" data-video-id="X-AWdfSFCHQ"
+                  data-video-title="AI: How Chatbots and Large Language Models Work">
+                  <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4l13 8-13 8z" fill="#1E1F2B" />
+                    </svg></span>
+                  <strong>AI: How Chatbots and Large Language Models Work</strong>
+                  <span>Play (about 7 min) · loads YouTube</span>
+                </button>
+              </div>
+              <p class="video-credit">Video by Code.org, from the free <a href="https://code.org/ai/how-ai-works">How AI
+                  Works</a> series. Needs internet.</p>
+            </section>
+
+            <section class="activity" id="activity" aria-labelledby="act3-title">
+              <h2 id="act3-title">Activity: Predict the next word</h2>
+              <p>This toy model counted which word followed which in twelve sample sentences. Build a sentence by
+                picking the most likely next word.
+                Pick 4 words to earn <span class="chip chip-xp">+15 XP</span>.</p>
+              <div id="predictor">
+                <p class="sentence-box" id="predictor-sentence" aria-live="polite">Pick a starting word below.</p>
+                <div class="predictions" id="predictor-options"></div>
+                <p id="predictor-note" aria-live="polite"></p>
+                <p><button class="btn btn-small btn-outline" type="button" id="predictor-restart">Start over</button>
+                </p>
+              </div>
+            </section>
+
+            <section class="section-card quick-check" id="check" aria-labelledby="check-title"
+              data-why="Chatbots predict likely text, so they can be confidently wrong.">
+              <h2 id="check-title">Check yourself</h2>
+              <fieldset>
+                <legend>A chatbot states a &#x27;fact&#x27; very confidently. What should you do?</legend>
+                <div class="choice-row">
+                  <button class="btn btn-outline" type="button" data-correct="no">Trust it because it sounds
+                    sure</button>
+                  <button class="btn btn-outline" type="button" data-correct="yes">Check it in a reliable
+                    source</button>
+                </div>
+              </fieldset>
+              <div class="feedback" aria-live="polite"></div>
+            </section>
+
+            <section class="section-card learn-more" id="sources" aria-labelledby="more-title">
+              <h2 id="more-title">Learn more (sources)</h2>
+              <ul>
+                <li><a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course:
+                    Intro to LLMs</a>, Google for Developers. Covers how large language models learn to predict text.
+                </li>
+                <li><a href="https://www.commonsense.org/education/collections/ai-literacy-lessons-for-grades-k-12">AI
+                    Literacy Lessons for Grades K–12</a>, Common Sense Education. Short lessons on chatbots, AI
+                  training, bias and checking information.</li>
+              </ul>
+            </section>
+
+            <p><button class="btn" type="button" data-complete="lesson-3">Mark lesson complete (+10 XP)</button></p>
+            <nav class="lesson-nav" aria-label="Lesson navigation">
+              <a class="btn btn-outline" href="lesson-2.html">Back: Lesson 2</a>
+              <a class="btn" href="quiz.html">Next: Take the track quiz</a>
+            </nav>
+
+          </div>
+
+          <aside class="lesson-aside" aria-label="Lesson summary">
+            <section class="card card-dark">
+              <p class="label-soft" style="margin:0 0 0.4rem;font-size:0.8rem;font-weight:800;letter-spacing:0.05em">KEY
+                IDEA</p>
+              <p style="margin:0;font-size:1.1rem;font-weight:700;line-height:1.45">A chatbot predicts likely next
+                words. It does not look facts up.</p>
+            </section>
+            <section class="card" aria-labelledby="todo-title-3">
+              <h2 id="todo-title-3">Lesson checklist</h2>
+              <ul class="checklist">
+                <li><span class="tick" data-tick="activity-3" aria-hidden="true"></span>Try the activity (+15 XP)</li>
+                <li><span class="tick" data-tick="lesson-3" aria-hidden="true"></span>Mark the lesson complete (+10 XP)
+                </li>
+                <li><span class="tick" data-tick="quiz" aria-hidden="true"></span>Pass the track quiz</li>
+              </ul>
+            </section>
+            <section class="card" aria-labelledby="words-title-3">
+              <h2 id="words-title-3">Key words</h2>
+              <p class="muted" style="margin:0">Large language model · Token · Prediction · Hallucination</p>
+            </section>
+            <a class="next-card" href="quiz.html"><span>UP NEXT</span><strong>Take the track quiz →</strong></a>
+          </aside>
+
+        </div>
+        <footer class="footer">
+          <span><a href="about.html">Sources and credits</a></span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Quick links">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>Home</a>
+    <a href="path.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="6" cy="18" r="2.5" />
+        <circle cx="18" cy="6" r="2.5" />
+        <path d="M8 17c6-1 2-9 8-10" />
+      </svg>Path</a>
+    <a href="quiz.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="M8 12l3 3 5-6" />
+      </svg>Quiz</a>
+    <a href="videos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="M10 9l5 3-5 3z" />
+      </svg>Videos</a>
+    <a href="badges.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="9" r="6" />
+        <path d="M8 14l-2 7 6-3 6 3-2-7" />
+      </svg>Badges</a>
+  </nav>
+  <div class="toast-area" id="toast-area" aria-live="polite" role="status"></div>
+
+  <script src="js/progress.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+
+</html>
