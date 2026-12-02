@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">Nuiril logo</title>
+  <desc id="description">A minimalist N formed by a dark rounded square and peach and teal accents.</desc>
+  <rect width="64" height="64" rx="16" fill="#1E1F2B"/>
+  <path d="M18 45V19h7l14 17V19h7v26h-7L25 28v17z" fill="#F5F6F8"/>
+  <circle cx="18" cy="45" r="5" fill="#F4A26B"/>
+  <circle cx="46" cy="19" r="5" fill="#24C6A5"/>
+</svg>

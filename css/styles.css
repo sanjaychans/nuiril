@@ -417,8 +417,15 @@ img {
 .brand {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
   padding: 0 0.75rem 1.25rem;
   text-decoration: none;
+}
+
+.brand-mark {
+  width: 3.4rem;
+  height: 3.4rem;
+  flex: none;
 }
 
 .brand-name {
@@ -488,6 +495,11 @@ img {
   justify-content: center;
   padding-left: 0;
   padding-right: 0;
+}
+
+.compact .brand-mark {
+  width: 2.1rem;
+  height: 2.1rem;
 }
 
 .compact .nav-label,
