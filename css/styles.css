@@ -417,30 +417,12 @@ img {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
   padding: 0 0.75rem 1.25rem;
   text-decoration: none;
 }
 
-.brand-mark {
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 10px;
-  background: var(--ink);
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
-.brand-mark span {
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--peach);
-}
-
 .brand-name {
-  font-size: 1.2rem;
+  font-size: 3rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -508,7 +490,6 @@ img {
   padding-right: 0;
 }
 
-.compact .brand-name,
 .compact .nav-label,
 .compact .nav-list .label,
 .compact .nav-list .lock {
@@ -640,7 +621,6 @@ img {
     padding: 0 0.75rem 1.25rem;
   }
 
-  .compact .brand-name,
   .compact .nav-label,
   .compact .nav-list .label,
   .compact .nav-list .lock {
